@@ -11,6 +11,7 @@ This is a **Claude Code Subagents** project for developing and managing custom C
 ```
 D:/project/docs/my_agents/
 ├── scratchpad.md         # Subagent: Isolated experimental environment
+├── git-commit.md         # Subagent: Git repository initialization and commit
 ├── another-agent.md      # Another subagent
 └── CLAUDE.md             # This file
 ```
@@ -93,3 +94,43 @@ After deployment, verify subagent is loaded:
 ```
 
 Should list your custom subagents alongside built-ins (Explore, Plan, general-purpose).
+
+## Available Subagents
+
+### scratchpad
+Isolated experimental environment for quick hypothesis testing and API validation.
+
+**Use when:**
+- Testing hypotheses without polluting main context
+- Validating API usage
+- Debugging isolated issues
+- Running quick experiments
+
+**Key features:**
+- Uses `tmpfile-server` MCP for temporary file isolation
+- Returns only conclusions (100-150 tokens), not process
+- Supports iterative debugging and performance comparison
+
+### git-commit
+Git repository initialization and commit workflow with intelligent file filtering.
+
+**Use when:**
+- Starting new projects
+- Setting up version control
+- Preparing projects for GitHub
+
+**Key features:**
+- Auto-generates comprehensive .gitignore with embedded documentation
+- Intelligently filters files (excludes build artifacts, IDE configs, temp files)
+- Creates GitHub repository via MCP tools
+- Uses SSH format for remote URLs (`git@github.com:...`)
+- Executes up to `git commit` only (user manually pushes)
+
+**Workflow:**
+1. Assess repository state
+2. Initialize git if needed
+3. Create comprehensive .gitignore
+4. Filter useful vs temporary files
+5. Stage and commit
+6. Set up GitHub remote (SSH format)
+7. Provide push instructions
